@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Edad Precisa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #8e2de2, #4a00e0);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px #00000080;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #00c6ff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: black;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0072ff;
+            color: white;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎂 Calculadora de Edad Precisa 🎉</h1>
+        <p>Introduce tu fecha de nacimiento:</p>
+
+        <input type="date" id="birthdate">
+        <br>
+        <button onclick="calcularEdad()">Calcular Edad</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcularEdad() {
+            const input = document.getElementById("birthdate").value;
+            const resultado = document.getElementById("resultado");
+            if (!input) {
+                resultado.textContent = "❗ Por favor, selecciona una fecha válida.";
+                return;
+            }
+
+            const nacimiento = new Date(input);
+            const hoy = new Date();
+
+            let años = hoy.getFullYear() - nacimiento.getFullYear();
+            let meses = hoy.getMonth() - nacimiento.getMonth();
+            let días = hoy.getDate() - nacimiento.getDate();
+
+            if (días < 0) {
+                meses--;
+                const ultimoMes = new Date(hoy.getFullYear(), hoy.getMonth(), 0);
+                días += ultimoMes.getDate();
+            }
+
+            if (meses < 0) {
+                años--;
+                meses += 12;
+            }
+
+            // Calcular siguiente cumpleaños
+            const siguienteCumple = new Date(hoy.getFullYear(), nacimiento.getMonth(), nacimiento.getDate());
+            if (siguienteCumple < hoy) {
+                siguienteCumple.setFullYear(hoy.getFullYear() + 1);
+            }
+
+            const tiempoFaltante = siguienteCumple - hoy;
+            const diasFaltantes = Math.floor(tiempoFaltante / (1000 * 60 * 60 * 24));
+
+            // Convertir días a meses y días aproximados
+            const mesesFaltantes = Math.floor(diasFaltantes / 30.44);
+            const diasRestantes = Math.round(diasFaltantes - mesesFaltantes * 30.44);
+
+            resultado.textContent =
+                `🎈 Tienes: ${años} años, ${meses} meses y ${días} días.\n` +
+                `🎁 Faltan: ${mesesFaltantes} meses y ${diasRestantes} días para tu próximo cumpleaños.`;
+        }
+    </script>
+</body>
+</html>
